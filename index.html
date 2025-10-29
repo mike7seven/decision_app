@@ -492,6 +492,7 @@
 
     <script>
         let currentStep = 1;
+        let currentStepNumber = 1; // Numeric tracker for progress bar
         let selectedTechnique = '';
         let selectedValues = [];
         let timerInterval;
@@ -501,7 +502,7 @@
 
         function updateProgress() {
             const totalSteps = 6;
-            const progress = (currentStep / totalSteps) * 100;
+            const progress = (currentStepNumber / totalSteps) * 100;
             document.getElementById('progressFill').style.width = progress + '%';
         }
 
@@ -519,15 +520,19 @@
             document.querySelectorAll('.step-container').forEach(container => {
                 container.classList.remove('active');
             });
-            
+
             if (stepNumber === 2) {
                 document.getElementById('step2').classList.add('active');
+                currentStepNumber = 2;
             } else if (typeof stepNumber === 'string') {
                 document.getElementById(stepNumber).classList.add('active');
+                // Map technique names to step 3 (they're all intermediate steps)
+                currentStepNumber = 3;
             } else {
                 document.getElementById('step' + stepNumber).classList.add('active');
+                currentStepNumber = stepNumber;
             }
-            
+
             currentStep = stepNumber;
             updateProgress();
         }
@@ -748,6 +753,7 @@
             `;
 
             document.getElementById('actionPlanContent').innerHTML = content;
+            currentStepNumber = 6; // Final step
             showStep('finalPlan');
         }
 
@@ -763,6 +769,7 @@
 
         function startOver() {
             currentStep = 1;
+            currentStepNumber = 1;
             selectedTechnique = '';
             selectedValues = [];
             userDecision = '';
