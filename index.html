@@ -165,6 +165,16 @@
             padding: 20px;
             margin: 20px 0;
             border-radius: 0 10px 10px 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .technique-card:hover,
+        .technique-card:focus {
+            background: #edf2f7;
+            transform: translateX(5px);
+            outline: none;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
         }
 
         .technique-card h3 {
@@ -226,8 +236,11 @@
             transition: transform 0.3s ease;
         }
 
-        .coin:hover {
+        .coin:hover,
+        .coin:focus {
             transform: scale(1.1);
+            outline: 3px solid #667eea;
+            outline-offset: 4px;
         }
 
         .coin.flipping {
@@ -267,14 +280,21 @@
             border: 2px solid transparent;
         }
 
-        .value-item:hover {
+        .value-item:hover,
+        .value-item:focus {
             background: #e2e8f0;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.3);
         }
 
         .value-item.selected {
             background: #667eea;
             color: white;
             border-color: #4c51bf;
+        }
+
+        .value-item.selected:focus {
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.5);
         }
 
         .summary-section {
@@ -333,23 +353,23 @@
         <div class="step-container" id="step2">
             <div class="step-header">Choose Your Approach</div>
             <p style="text-align: center; margin-bottom: 30px; color: #718096;">Based on your input, here are the most effective techniques:</p>
-            
-            <div class="technique-card" onclick="selectTechnique('timeboxing')">
+
+            <div class="technique-card" onclick="selectTechnique('timeboxing')" onkeypress="if(event.key==='Enter') selectTechnique('timeboxing')" tabindex="0" role="button" aria-label="Select Time-Boxing Analysis technique">
                 <h3>⏰ Time-Boxing Analysis</h3>
                 <p>Set strict time limits for your decision-making process to prevent endless analysis.</p>
             </div>
-            
-            <div class="technique-card" onclick="selectTechnique('twopaths')">
+
+            <div class="technique-card" onclick="selectTechnique('twopaths')" onkeypress="if(event.key==='Enter') selectTechnique('twopaths')" tabindex="0" role="button" aria-label="Select Two-Path Decision technique">
                 <h3>🛤️ Two-Path Decision</h3>
                 <p>Narrow down to just two options and use intuitive decision-making.</p>
             </div>
-            
-            <div class="technique-card" onclick="selectTechnique('goodenough')">
+
+            <div class="technique-card" onclick="selectTechnique('goodenough')" onkeypress="if(event.key==='Enter') selectTechnique('goodenough')" tabindex="0" role="button" aria-label="Select Good Enough Framework technique">
                 <h3>✅ Good Enough Framework</h3>
                 <p>Define minimum viable standards and move forward at 70% completion.</p>
             </div>
-            
-            <div class="technique-card" onclick="selectTechnique('values')">
+
+            <div class="technique-card" onclick="selectTechnique('values')" onkeypress="if(event.key==='Enter') selectTechnique('values')" tabindex="0" role="button" aria-label="Select Values-Based Prioritization technique">
                 <h3>💎 Values-Based Prioritization</h3>
                 <p>Filter your decision through your core values for clear direction.</p>
             </div>
@@ -368,7 +388,7 @@
                 </select>
             </div>
             
-            <div class="timer-display" id="timerDisplay">Ready to start</div>
+            <div class="timer-display" id="timerDisplay" role="timer" aria-live="polite" aria-atomic="true">Ready to start</div>
             
             <div class="timer-controls">
                 <button class="btn btn-primary" onclick="startTimer()">Start Timer</button>
@@ -409,9 +429,9 @@
             
             <div class="coin-flip">
                 <h3>Ready for the coin flip test?</h3>
-                <p>Click the coin. Your gut reaction to the result often reveals your true preference.</p>
-                <div class="coin" id="coin" onclick="flipCoin()">FLIP</div>
-                <div id="coinResult"></div>
+                <p>Click the coin or press Enter. Your gut reaction to the result often reveals your true preference.</p>
+                <div class="coin" id="coin" onclick="flipCoin()" onkeypress="if(event.key==='Enter') flipCoin()" tabindex="0" role="button" aria-label="Flip coin to help make decision">FLIP</div>
+                <div id="coinResult" aria-live="polite"></div>
             </div>
             
             <div class="button-group">
@@ -453,16 +473,16 @@
             <p style="text-align: center; margin-bottom: 20px;">Select your top 3 core values:</p>
             
             <div class="values-list">
-                <div class="value-item" onclick="toggleValue(this, 'authenticity')">Authenticity</div>
-                <div class="value-item" onclick="toggleValue(this, 'creativity')">Creativity</div>
-                <div class="value-item" onclick="toggleValue(this, 'growth')">Personal Growth</div>
-                <div class="value-item" onclick="toggleValue(this, 'impact')">Making an Impact</div>
-                <div class="value-item" onclick="toggleValue(this, 'freedom')">Freedom</div>
-                <div class="value-item" onclick="toggleValue(this, 'connection')">Deep Connections</div>
-                <div class="value-item" onclick="toggleValue(this, 'harmony')">Harmony</div>
-                <div class="value-item" onclick="toggleValue(this, 'purpose')">Sense of Purpose</div>
-                <div class="value-item" onclick="toggleValue(this, 'learning')">Continuous Learning</div>
-                <div class="value-item" onclick="toggleValue(this, 'helping')">Helping Others</div>
+                <div class="value-item" onclick="toggleValue(this, 'authenticity')" onkeypress="if(event.key==='Enter') toggleValue(this, 'authenticity')" tabindex="0" role="button" aria-label="Select Authenticity as core value">Authenticity</div>
+                <div class="value-item" onclick="toggleValue(this, 'creativity')" onkeypress="if(event.key==='Enter') toggleValue(this, 'creativity')" tabindex="0" role="button" aria-label="Select Creativity as core value">Creativity</div>
+                <div class="value-item" onclick="toggleValue(this, 'growth')" onkeypress="if(event.key==='Enter') toggleValue(this, 'growth')" tabindex="0" role="button" aria-label="Select Personal Growth as core value">Personal Growth</div>
+                <div class="value-item" onclick="toggleValue(this, 'impact')" onkeypress="if(event.key==='Enter') toggleValue(this, 'impact')" tabindex="0" role="button" aria-label="Select Making an Impact as core value">Making an Impact</div>
+                <div class="value-item" onclick="toggleValue(this, 'freedom')" onkeypress="if(event.key==='Enter') toggleValue(this, 'freedom')" tabindex="0" role="button" aria-label="Select Freedom as core value">Freedom</div>
+                <div class="value-item" onclick="toggleValue(this, 'connection')" onkeypress="if(event.key==='Enter') toggleValue(this, 'connection')" tabindex="0" role="button" aria-label="Select Deep Connections as core value">Deep Connections</div>
+                <div class="value-item" onclick="toggleValue(this, 'harmony')" onkeypress="if(event.key==='Enter') toggleValue(this, 'harmony')" tabindex="0" role="button" aria-label="Select Harmony as core value">Harmony</div>
+                <div class="value-item" onclick="toggleValue(this, 'purpose')" onkeypress="if(event.key==='Enter') toggleValue(this, 'purpose')" tabindex="0" role="button" aria-label="Select Sense of Purpose as core value">Sense of Purpose</div>
+                <div class="value-item" onclick="toggleValue(this, 'learning')" onkeypress="if(event.key==='Enter') toggleValue(this, 'learning')" tabindex="0" role="button" aria-label="Select Continuous Learning as core value">Continuous Learning</div>
+                <div class="value-item" onclick="toggleValue(this, 'helping')" onkeypress="if(event.key==='Enter') toggleValue(this, 'helping')" tabindex="0" role="button" aria-label="Select Helping Others as core value">Helping Others</div>
             </div>
             
             <div class="input-group">
@@ -495,10 +515,19 @@
         let currentStepNumber = 1; // Numeric tracker for progress bar
         let selectedTechnique = '';
         let selectedValues = [];
-        let timerInterval;
+        let timerInterval = null;
         let timeRemaining = 0;
         let userDecision = '';
         let coinResult = '';
+        let isFlipping = false; // Guard against multiple coin flips
+        let timerRunning = false; // Track timer state
+
+        // Sanitize user input to prevent XSS attacks
+        function sanitizeHTML(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
 
         function updateProgress() {
             const totalSteps = 6;
@@ -539,25 +568,82 @@
 
         function selectTechnique(technique) {
             selectedTechnique = technique;
+
+            // Reset technique-specific state
+            if (technique === 'values') {
+                // Reset selected values when entering values technique
+                selectedValues = [];
+                document.querySelectorAll('.value-item').forEach(item => {
+                    item.classList.remove('selected');
+                });
+            } else if (technique === 'timeboxing') {
+                // Reset timer state
+                if (timerInterval) {
+                    clearInterval(timerInterval);
+                    timerInterval = null;
+                }
+                timerRunning = false;
+                document.getElementById('timerDisplay').textContent = 'Ready to start';
+                document.getElementById('timerDisplay').style.color = '#667eea';
+            } else if (technique === 'twopaths') {
+                // Reset coin flip state
+                isFlipping = false;
+                document.getElementById('coin').textContent = 'FLIP';
+                document.getElementById('coinResult').innerHTML = '';
+                coinResult = '';
+            }
+
             showStep(technique);
         }
 
         function goBack() {
+            // Check if user has entered data
+            const hasData = document.querySelector('.step-container.active').querySelector('input, textarea');
+            const hasValue = hasData && (hasData.value && hasData.value.trim().length > 0);
+
+            if (hasValue) {
+                if (!confirm('Going back will lose your current progress on this technique. Continue?')) {
+                    return;
+                }
+            }
+
+            // Reset technique-specific state when going back
+            selectedValues = [];
+            document.querySelectorAll('.value-item').forEach(item => {
+                item.classList.remove('selected');
+            });
+
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+            timerRunning = false;
+            isFlipping = false;
+            coinResult = '';
+
             showStep(2);
         }
 
         // Timer functions
         function startTimer() {
+            // Prevent multiple intervals
+            if (timerRunning) {
+                return;
+            }
+
             const minutes = parseInt(document.getElementById('timeLimit').value);
             timeRemaining = minutes * 60;
+            timerRunning = true;
             updateTimerDisplay();
-            
+
             timerInterval = setInterval(() => {
                 timeRemaining--;
                 updateTimerDisplay();
-                
+
                 if (timeRemaining <= 0) {
                     clearInterval(timerInterval);
+                    timerInterval = null;
+                    timerRunning = false;
                     alert('Time\'s up! Make your decision based on what you\'ve analyzed.');
                     document.getElementById('timerDisplay').style.color = '#e53e3e';
                 }
@@ -565,11 +651,20 @@
         }
 
         function pauseTimer() {
-            clearInterval(timerInterval);
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+                timerRunning = false;
+                document.getElementById('timerDisplay').style.color = '#f59e0b'; // Orange for paused
+            }
         }
 
         function resetTimer() {
-            clearInterval(timerInterval);
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+            timerRunning = false;
             const minutes = parseInt(document.getElementById('timeLimit').value);
             timeRemaining = minutes * 60;
             updateTimerDisplay();
@@ -595,21 +690,28 @@
 
         // Coin flip function
         function flipCoin() {
+            // Prevent multiple simultaneous flips
+            if (isFlipping) {
+                return;
+            }
+
+            isFlipping = true;
             const coin = document.getElementById('coin');
             coin.classList.add('flipping');
-            
+
             setTimeout(() => {
                 const isHeads = Math.random() < 0.5;
                 const option1 = document.getElementById('option1').value || 'Option 1';
                 const option2 = document.getElementById('option2').value || 'Option 2';
-                
+
                 coinResult = isHeads ? option1 : option2;
                 coin.textContent = isHeads ? 'HEADS' : 'TAILS';
-                
-                document.getElementById('coinResult').innerHTML = 
-                    `<h4>Result: ${coinResult}</h4><p>How did that feel? Relieved or disappointed? That's your answer.</p>`;
-                
+
+                document.getElementById('coinResult').innerHTML =
+                    `<h4>Result: ${sanitizeHTML(coinResult)}</h4><p>How did that feel? Relieved or disappointed? That's your answer.</p>`;
+
                 coin.classList.remove('flipping');
+                isFlipping = false;
             }, 1000);
         }
 
@@ -669,8 +771,8 @@
             let content = `
                 <div class="summary-section">
                     <h3>📋 Your Decision Summary</h3>
-                    <p><strong>Decision:</strong> ${userDecision}</p>
-                    <p><strong>Technique Used:</strong> ${getTechniqueName(technique)}</p>
+                    <p><strong>Decision:</strong> ${sanitizeHTML(userDecision)}</p>
+                    <p><strong>Technique Used:</strong> ${sanitizeHTML(getTechniqueName(technique))}</p>
                 </div>
             `;
 
@@ -680,7 +782,7 @@
                         <div class="summary-section">
                             <h3>⏰ Time-Boxed Analysis Results</h3>
                             <p><strong>Your Thoughts:</strong></p>
-                            <p>${data.thoughts}</p>
+                            <p>${sanitizeHTML(data.thoughts)}</p>
                             <h4>Next Steps:</h4>
                             <p>• Set a clear deadline for your final decision</p>
                             <p>• Take action on your strongest insight from the timed analysis</p>
@@ -688,47 +790,48 @@
                         </div>
                     `;
                     break;
-                
+
                 case 'twopaths':
                     content += `
                         <div class="summary-section">
                             <h3>🛤️ Two-Path Analysis Results</h3>
-                            <p><strong>Option 1:</strong> ${data.option1}</p>
-                            <p><strong>Option 2:</strong> ${data.option2}</p>
-                            ${data.coinResult ? `<p><strong>Coin Result:</strong> ${data.coinResult}</p>` : ''}
+                            <p><strong>Option 1:</strong> ${sanitizeHTML(data.option1)}</p>
+                            <p><strong>Option 2:</strong> ${sanitizeHTML(data.option2)}</p>
+                            ${data.coinResult ? `<p><strong>Coin Result:</strong> ${sanitizeHTML(data.coinResult)}</p>` : ''}
                             <h4>Recommended Action:</h4>
                             <p>Trust your gut reaction to the coin flip. If you felt relieved or excited by the result, that's likely your preference. If you felt disappointed, consider the other option.</p>
                         </div>
                     `;
                     break;
-                
+
                 case 'goodenough':
                     const currentPercent = parseInt(data.currentState);
                     const readyToAct = currentPercent >= 60;
-                    
+
                     content += `
                         <div class="summary-section">
                             <h3>✅ Good Enough Framework Results</h3>
-                            <p><strong>Perfect Vision:</strong> ${data.perfectVision}</p>
-                            <p><strong>Good Enough Standard:</strong> ${data.goodEnoughVision}</p>
-                            <p><strong>Current Progress:</strong> ${data.currentState}%</p>
-                            
+                            <p><strong>Perfect Vision:</strong> ${sanitizeHTML(data.perfectVision)}</p>
+                            <p><strong>Good Enough Standard:</strong> ${sanitizeHTML(data.goodEnoughVision)}</p>
+                            <p><strong>Current Progress:</strong> ${sanitizeHTML(data.currentState)}%</p>
+
                             <h4>${readyToAct ? '🟢 Ready to Act!' : '🟡 Keep Building'}</h4>
-                            ${readyToAct ? 
+                            ${readyToAct ?
                                 '<p>You\'ve reached the "good enough" threshold. It\'s time to move forward and refine as you go.</p>' :
                                 '<p>Focus on reaching 70% completion, then take action. You can perfect it through iteration.</p>'
                             }
                         </div>
                     `;
                     break;
-                
+
                 case 'values':
+                    const sanitizedValues = data.selectedValues.map(v => sanitizeHTML(v));
                     content += `
                         <div class="summary-section">
                             <h3>💎 Values-Based Analysis Results</h3>
-                            <p><strong>Your Core Values:</strong> ${data.selectedValues.join(', ')}</p>
+                            <p><strong>Your Core Values:</strong> ${sanitizedValues.join(', ')}</p>
                             <p><strong>Your Analysis:</strong></p>
-                            <p>${data.analysis}</p>
+                            <p>${sanitizeHTML(data.analysis)}</p>
                             <h4>Values-Aligned Action:</h4>
                             <p>Choose the option that best honors your core values. This alignment will give you confidence and sustainable motivation.</p>
                         </div>
@@ -768,24 +871,38 @@
         }
 
         function startOver() {
+            if (!confirm('Starting over will clear all your progress. Are you sure?')) {
+                return;
+            }
+
             currentStep = 1;
             currentStepNumber = 1;
             selectedTechnique = '';
             selectedValues = [];
             userDecision = '';
             coinResult = '';
-            clearInterval(timerInterval);
-            
+            isFlipping = false;
+            timerRunning = false;
+
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+
             // Reset all form fields
             document.querySelectorAll('input, textarea, select').forEach(field => {
                 field.value = '';
             });
-            
+
             // Reset selected values
             document.querySelectorAll('.value-item').forEach(item => {
                 item.classList.remove('selected');
             });
-            
+
+            // Reset timer display
+            document.getElementById('timerDisplay').textContent = 'Ready to start';
+            document.getElementById('timerDisplay').style.color = '#667eea';
+
             showStep(1);
         }
 
